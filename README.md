@@ -1,6 +1,6 @@
 # Chess Gambler
 
-Real-time online head-to-head chess MVP. Planned first release: private six-character rooms, White/Black player assignment, server-validated legal moves, live board updates, and a health endpoint.
+A real-time online head-to-head chess MVP with private six-character rooms, White/Black player assignment, server-validated legal moves, live board updates, and a health endpoint.
 
 ## Run locally
 - Node.js 20+
@@ -9,10 +9,16 @@ Real-time online head-to-head chess MVP. Planned first release: private six-char
 - Open `http://localhost:3000` in two browser windows/devices.
 - Create a room on one device and join with the room code on the other.
 
-## Deployment
-Deploy as a Node web service (not a static site). Build command: `npm install`; start command: `npm start`; health check: `/health`.
+## Deploy
+Deploy as a Node web service (not a static site). Build command: `npm install`; start command: `npm start`; health check path: `/health`.
 
-## Safety and current scope
-This initial release is for chess gameplay only. Coin purchases, deposits, wagers, entry fees, withdrawals and cash prizes are not implemented. They must not be enabled until the applicable South African and target-market gambling, payments, consumer-protection, tax, and age-verification requirements have been reviewed.
+## Implemented
+- Black-and-gold responsive interface and interactive chessboard.
+- Private room creation and joining using a six-character code.
+- Two-player assignment (White/Black) and server-side legal move validation.
+- Live room/game state broadcast through Socket.IO.
 
-Before public launch, add persistent storage, authenticated accounts, reconnect recovery, matchmaking, rate limits, game clocks, audit logs and automated tests.
+## Limitations before public launch
+Rooms and games are in server memory and are lost on restart. There are no user accounts, durable game history, reconnect recovery, matchmaking queue, game clocks, chat, rate limits, monitoring or automated tests yet. Add these before a public production launch.
+
+This release is for chess gameplay only. Coin purchases, deposits, wagers, entry fees, withdrawals and cash prizes are not implemented. Do not enable paid competitions until South African and each target market's applicable gambling, payments, consumer-protection, tax and age-verification requirements have been reviewed.
